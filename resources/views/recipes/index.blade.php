@@ -5,13 +5,21 @@
                 <h2 class="font-serif text-2xl font-bold text-stone-800">Все рецепты</h2>
                 <p class="text-sm text-stone-500">Открытия наших друзей</p>
             </div>
+
             @auth
                 @if(!auth()->user()->is_blocked)
                     <a href="{{ route('recipes.create') }}"
                        class="inline-flex items-center gap-2 px-5 py-2.5 bg-warm-500 text-white font-semibold rounded-xl hover:bg-warm-600 transition shadow-sm">
                         <span>＋</span> Добавить рецепт
                     </a>
+                @else
+                    <span class="text-sm text-red-500 font-semibold">Ваш аккаунт заблокирован</span>
                 @endif
+            @else
+                <a href="{{ route('login') }}"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 bg-warm-500 text-white font-semibold rounded-xl hover:bg-warm-600 transition shadow-sm">
+                    Войти, чтобы добавить рецепт
+                </a>
             @endauth
         </div>
     </x-slot>
